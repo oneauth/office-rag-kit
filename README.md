@@ -34,3 +34,20 @@
 측정: 응답 시간, tok/s, 결과물 품질(수동 채점 5점), 오류율
 
 판정: 속도 ≥ Ornith의 70% & 품질 동급 이상 → 교체. 아니면 유지.
+
+## 사무실(PC, 80/443만 허용 · HF 차단) 절차
+
+1. PowerShell:
+   ```powershell
+   cd D:\qwen4
+   irm https://raw.githubusercontent.com/oneauth/qwen4-office-kit/main/office_download.ps1 -OutFile office_download.ps1
+   powershell -ExecutionPolicy Bypass -File office_download.ps1
+   ```
+   → ModelScope에서 3개 파일 동시 다운로드 (52GB, 재실행 시 이어받기)
+2. llama.cpp: GitHub releases에서 `llama-bXXXX-bin-win-cuda-x64.zip` → `D:\qwen4\llamacpp\` 압축해제
+3. 실행 (RAM 64GB 이상: `-ot per_layer_token_embd=CPU` 제거 — +48% 속도):
+   ```powershell
+   cd D:\qwen4\llamacpp
+   .\llama-server.exe -m D:\qwen4\UD-Q3_K_XL\Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf --ple D:\qwen4\engram\Qwen4-35B-A3B-engram-Q8_0.gguf -ngl 999 -c 32768 --load-mode mmap --lazy-mode on --spec-type draft-mtp --spec-draft-n-max 2 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --host 127.0.0.1 --port 8081
+   ```
+   → OOM 시 -ngl 999를 80 → 60으로 내리기
