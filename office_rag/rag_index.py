@@ -62,7 +62,6 @@ for i in range(0, len(todo), BATCH):
     b = todo[i:i + BATCH]
     vecs = embed([r["text"] for r in b])
     for r, v in zip(b, vecs):
-            for r, v in zip(b, vecs):
         import struct
         con.execute("INSERT OR REPLACE INTO chunks(id,path,part,text,hash,vec,indexed_at) VALUES(?,?,?,?,?,?,?)",
                     (r["id"], r["path"], r["part"], r["text"], r["hash"],
