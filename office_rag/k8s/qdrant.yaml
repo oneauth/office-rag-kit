@@ -1,0 +1,51 @@
+# Qdrant on office K8s — 벡터 서버 (사내 RAG 중앙 저장소)
+# 설치: kubectl apply -f qdrant.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: qdrant-storage
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qdrant
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: qdrant }
+  template:
+    metadata:
+      labels: { app: qdrant }
+    spec:
+      containers:
+      - name: qdrant
+        image: qdrant/qdrant:latest
+        ports:
+        - containerPort: 6333   # REST
+        - containerPort: 6334   # gRPC
+        volumeMounts:
+        - name: storage
+          mountPath: /qdrant/storage
+        resources:
+          requests: { memory: "1Gi", cpu: "500m" }
+          limits:   { memory: "4Gi", cpu: "2" }
+      volumes:
+      - name: storage
+        persistentVolumeClaim: { claimName: qdrant-storage }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qdrant
+spec:
+  type: NodePort          # 사무실 PC에서 직접 접속 (http://노드IP:30833)
+  selector: { app: qdrant }
+  ports:
+  - port: 6333
+    targetPort: 6333
+    nodePort: 30833
