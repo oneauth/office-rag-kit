@@ -1,6 +1,6 @@
 # rag_setup.ps1 — 한 줄 실행: irm .../rag_setup.ps1 -OutFile rag_setup.ps1; .\rag_setup.ps1
 $ErrorActionPreference = "Stop"
-$base = "https://raw.githubusercontent.com/oneauth/qwen4-office-kit/main/office_rag"
+$base = "https://raw.githubusercontent.com/oneauth/office-rag-kit/main/office_rag"
 New-Item -ItemType Directory -Force -Path "D:\qwen4\rag" | Out-Null
 cd D:\qwen4\rag
 foreach ($f in "rag_index.py", "rag_search.py", "rag_ask.py", "config.example.json") {
