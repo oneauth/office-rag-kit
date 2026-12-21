@@ -20,5 +20,8 @@
  ],
  "db_path": "D:/qwen4/rag_store.sqlite",
  "chunk_chars": 2000,
- "batch": 32
+ "batch": 32,
+ "qdrant_url": "http://<K8s노드IP>:30833",
+ "qdrant_collection": "office_docs",
+ "vector_dim": 768
 }
