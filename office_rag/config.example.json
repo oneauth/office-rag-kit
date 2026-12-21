@@ -1,0 +1,10 @@
+{
+  "embedding_url": "http://사내엔드포인트:포트/v1/embeddings",
+  "embedding_style": "openai",
+  "embedding_model": "embeddinggemma2",
+  "sources": ["D:/소스루트1", "D:/소스루트2"],
+  "exts": [".py", ".yml", ".yaml", ".tf", ".sh", ".ps1", ".md", ".java", ".go", ".json"],
+  "db_path": "D:/qwen4/rag_store.sqlite",
+  "chunk_chars": 2000,
+  "batch": 32
+}
