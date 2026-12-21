@@ -10,7 +10,7 @@ Qwen4 사무실 로컬 구동은 폐기. 본 키트는 **사내 RAG 전용**:
 
 ```powershell
 cd D:\qwen4; mkdir rag 2>$null; cd rag
-irm https://raw.githubusercontent.com/oneauth/qwen4-office-kit/main/rag_setup.ps1 -OutFile rag_setup.ps1; .\rag_setup.ps1
+irm https://raw.githubusercontent.com/oneauth/office-rag-kit/main/rag_setup.ps1 -OutFile rag_setup.ps1; .\rag_setup.ps1
 # → config.json 메모장: sources(소스 폴더들) 채우고 저장
 python rag_index.py config.json
 python rag_ask.py "kafka 배포 방법" 5
